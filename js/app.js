@@ -6,6 +6,8 @@
   const STORAGE_KEY = "bai7_rag_nct_v3";
 
   const defaultState = {
+    activeView: "start",
+    activePracticeTab: "lab",
     stuName: "",
     stuClass: "",
     stuId: "",
@@ -198,6 +200,7 @@
     }
 
     setText("total-score-cell", formatDec(s.total));
+    setText("header-score-pill", `${formatDec(s.total)}/10đ`);
 
     const rankEl = document.getElementById("submit-rank-banner");
     if (rankEl) {
@@ -264,7 +267,7 @@
       const st = document.getElementById("student-save-status");
       st.textContent = "Đã lưu hồ sơ học sinh ✓";
       st.classList.add("is-saved");
-      document.getElementById("kien-thuc").scrollIntoView({ behavior: "smooth" });
+      switchView("knowledge");
     });
 
     if (btnReset) {
@@ -319,29 +322,66 @@
     }
   }
 
-  // ==================== MOBILE MENU & HERO TRAP ====================
-  function initMobileMenu() {
-    const btn = document.getElementById("btn-mobile-menu");
-    const nav = document.getElementById("mobile-nav");
-    if (!btn || !nav) return;
+  // ==================== ĐIỀU HƯỚNG NGANG 6 CHẶNG & SUB-TAB THỰC HÀNH ====================
+  function switchView(viewKey) {
+    const valid = ["start", "knowledge", "slides", "review", "practice", "submit"];
+    const target = valid.includes(viewKey) ? viewKey : "start";
+    state.activeView = target;
+    saveState();
 
-    btn.addEventListener("click", () => {
-      const hidden = nav.hasAttribute("hidden");
-      if (hidden) {
-        nav.removeAttribute("hidden");
-        btn.setAttribute("aria-expanded", "true");
-      } else {
-        nav.setAttribute("hidden", "");
-        btn.setAttribute("aria-expanded", "false");
-      }
+    valid.forEach((key) => {
+      const sec = document.getElementById(`view-${key}`);
+      if (!sec) return;
+      if (key === target) sec.removeAttribute("hidden");
+      else sec.setAttribute("hidden", "");
     });
 
-    nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        nav.setAttribute("hidden", "");
-        btn.setAttribute("aria-expanded", "false");
-      })
-    );
+    document.querySelectorAll(".rail-tab").forEach((btn) => {
+      const active = btn.dataset.view === target;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function switchPracticeTab(tabKey) {
+    const target = tabKey === "log" ? "log" : "lab";
+    state.activePracticeTab = target;
+    saveState();
+
+    document.querySelectorAll("[data-practice-tab]").forEach((btn) => {
+      const active = btn.dataset.practiceTab === target;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+
+    const labPanel = document.getElementById("practice-panel-lab");
+    const logPanel = document.getElementById("practice-panel-log");
+    if (target === "lab") {
+      labPanel.removeAttribute("hidden");
+      logPanel.setAttribute("hidden", "");
+    } else {
+      logPanel.removeAttribute("hidden");
+      labPanel.setAttribute("hidden", "");
+    }
+  }
+
+  function initNavigation() {
+    document.querySelectorAll(".rail-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll("[data-go-view]").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.goView));
+    });
+
+    document.querySelectorAll("[data-practice-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => switchPracticeTab(btn.dataset.practiceTab));
+    });
+
+    switchView(state.activeView || "start");
+    switchPracticeTab(state.activePracticeTab || "lab");
   }
 
   function initHeroChallenge() {
@@ -433,7 +473,7 @@
       `;
       box.querySelector("[data-slide-jump]").addEventListener("click", (e) => {
         setSlide(Number(e.currentTarget.dataset.slideJump) - 1);
-        document.getElementById("slides-section").scrollIntoView({ behavior: "smooth" });
+        switchView("slides");
       });
     };
 
@@ -1337,7 +1377,8 @@
     const requireStudentInfo = () => {
       if (!state.stuName || !state.stuClass || !state.stuId) {
         alert("Vui lòng điền đầy đủ Họ tên, Lớp và Số hiệu vào 3 ô thông tin trước khi nộp bài!");
-        document.getElementById("ho-so-hoc-sinh").scrollIntoView({ behavior: "smooth" });
+        const subName = document.getElementById("submit-stu-name");
+        if (subName) subName.focus();
         return false;
       }
       return true;
@@ -1653,7 +1694,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initMobileMenu();
+    initNavigation();
     initStudentProfile();
     initHeroChallenge();
     initKnowledge();
