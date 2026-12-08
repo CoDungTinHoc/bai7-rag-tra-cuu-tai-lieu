@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bài 7: Giới thiệu về RAG và tra cứu tài liệu — Tổ Tin học THPT Nguyễn Công Trứ</title>
-  <meta name="description" content="Trang web bài giảng tương tác và phòng thí nghiệm thực hành RAG (Retrieval-Augmented Generation) — Tin học / Trí tuệ nhân tạo lớp 11, Trường THPT Nguyễn Công Trứ.">
+  <title>Bài 7: Giới thiệu về RAG và tra cứu tài liệu — Học tập, Ôn tập &amp; Nộp bài</title>
+  <meta name="description" content="Trang web tìm hiểu kiến thức, ôn tập đa hoạt động (trắc nghiệm, ô chữ, nối cột, phân loại), thực hành RAG và nộp bài — Tổ Tin học THPT Nguyễn Công Trứ.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Bỏ qua điều hướng, đi tới nội dung bài học</a>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng, đi tới nội dung</a>
 
   <!-- Thanh điều hướng cố định -->
-  <header class="site-header" id="top">
+  <header class="site-header no-print" id="top">
     <div class="container header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -27,21 +27,19 @@
       </div>
 
       <nav class="main-nav" aria-label="Điều hướng bài học">
-        <a href="#khoi-dong">Khởi động</a>
-        <a href="#kien-thuc">Kiến thức RAG</a>
-        <a href="#rag-lab">Phòng lab RAG</a>
-        <a href="#phieu-hoc-tap">Phiếu thực hành</a>
-        <a href="#slides-section">12 Slide</a>
-        <a href="#kiem-tra">Kiểm tra</a>
+        <a href="#ho-so-hoc-sinh">Hồ sơ &amp; Khởi động</a>
+        <a href="#kien-thuc">Kiến thức &amp; Slide</a>
+        <a href="#on-tap">Ôn tập</a>
+        <a href="#thuc-hanh">Thực hành RAG</a>
+        <a href="#nop-bai">Nộp kết quả</a>
       </nav>
 
       <div class="header-actions">
-        <div class="progress-pill" id="progress-pill" title="Tiến độ hoàn thành các hoạt động học tập">
-          <span class="progress-dot" aria-hidden="true"></span>
-          <span id="progress-text">0/5 hoạt động</span>
-        </div>
+        <a href="#ho-so-hoc-sinh" class="student-badge" id="header-student-badge" title="Nhấp để nhập hoặc sửa thông tin học sinh">
+          Chưa nhập hồ sơ
+        </a>
         <button type="button" class="btn-teacher" id="btn-open-teacher" aria-haspopup="dialog">
-          Chế độ Giáo viên
+          Góc Giáo viên
         </button>
         <button type="button" class="btn-menu-toggle" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu điều hướng">
           ☰
@@ -50,56 +48,65 @@
     </div>
 
     <div class="mobile-nav" id="mobile-nav" hidden>
-      <a href="#khoi-dong">Khởi động</a>
-      <a href="#kien-thuc">Kiến thức RAG</a>
-      <a href="#rag-lab">Phòng lab RAG</a>
-      <a href="#phieu-hoc-tap">Phiếu thực hành</a>
-      <a href="#slides-section">12 Slide bài giảng</a>
-      <a href="#kiem-tra">Kiểm tra</a>
+      <a href="#ho-so-hoc-sinh">Hồ sơ &amp; Khởi động</a>
+      <a href="#kien-thuc">Kiến thức &amp; Slide</a>
+      <a href="#on-tap">Ôn tập (4 hoạt động)</a>
+      <a href="#thuc-hanh">Thực hành RAG</a>
+      <a href="#nop-bai">Nộp kết quả cho Cô</a>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- HERO & THỬ THÁCH KHỞI ĐỘNG -->
-    <section class="hero-section" id="khoi-dong">
+    <!-- PHẦN 0: NHẬP THÔNG TIN HỌC SINH & KHỞI ĐỘNG BẪY THỜI GIAN -->
+    <section class="hero-section" id="ho-so-hoc-sinh">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-meta">Trí tuệ nhân tạo Lớp 11 · Chủ đề 2, Bài 4 · Thời lượng 45 phút</p>
+          <p class="hero-meta">Trí tuệ nhân tạo Lớp 11 · Chủ đề 2, Bài 4 · Học &amp; Ôn tập tương tác</p>
           <h1>Giới thiệu về RAG và tra cứu tài liệu</h1>
           <p class="hero-subtitle">
-            Từ <strong>Căn phòng Khóa kín</strong> đến <strong>Thư viện Mở</strong>: Khắc phục hiện tượng ảo giác thông tin của Mô hình ngôn ngữ lớn bằng dữ liệu xác thực.
+            Từ <strong>Căn phòng Khóa kín</strong> đến <strong>Thư viện Mở</strong>: Tìm hiểu cơ chế khắc phục ảo giác thông tin của AI, luyện tập qua 4 trò chơi kiến thức, thực hành tra cứu RAG và nộp kết quả cho cô.
           </p>
 
-          <div class="indicator-list" aria-label="Chuẩn đầu ra bài học">
-            <div class="indicator-item">
-              <span class="code-tag">11.C3.MR4a</span>
-              <span>Giải thích cơ chế 3 bước RAG &amp; lý do triệt tiêu ảo giác thông tin</span>
+          <!-- HỒ SƠ HỌC SINH: HỌ TÊN, LỚP, SỐ HIỆU -->
+          <form class="student-card" id="student-profile-form">
+            <div class="student-card-head">
+              <h2>1. Thông tin học sinh</h2>
+              <span class="student-save-status" id="student-save-status">Bắt buộc trước khi nộp bài</span>
             </div>
-            <div class="indicator-item">
-              <span class="code-tag code-plum">11.C3.MR4b</span>
-              <span>Thực hành tải tài liệu lên RAG, truy xuất tóm tắt &amp; kiểm chứng nguồn</span>
+            <div class="student-fields-grid">
+              <label for="stu-name">
+                Họ và tên <span class="req">*</span>
+                <input type="text" id="stu-name" required placeholder="Ví dụ: Nguyễn Minh Anh">
+              </label>
+              <label for="stu-class">
+                Lớp <span class="req">*</span>
+                <input type="text" id="stu-class" required placeholder="Ví dụ: 11A1">
+              </label>
+              <label for="stu-id">
+                Số hiệu <span class="req">*</span>
+                <input type="text" id="stu-id" required placeholder="Ví dụ: 05">
+              </label>
             </div>
-          </div>
-
-          <div class="hero-cta-row">
-            <a href="#rag-lab" class="btn btn-primary">Vào Phòng lab RAG ngay</a>
-            <a href="#hoat-dong-1" class="btn btn-outline">Bắt đầu từ Hoạt động 1</a>
-          </div>
+            <div class="student-card-actions">
+              <button type="submit" class="btn btn-primary">Lưu thông tin &amp; Bắt đầu học</button>
+              <a href="#on-tap" class="btn btn-outline">Vào Ôn tập ngay</a>
+            </div>
+          </form>
         </div>
 
-        <!-- Thẻ Thử thách Kiểm chứng trực tiếp (Slide 2 & 3) -->
+        <!-- THỬ THÁCH KHỞI ĐỘNG BẰNG ĐỒ HỌA HTML/SVG (KHÔNG DÙNG ẢNH) -->
         <aside class="challenge-card" aria-labelledby="challenge-title">
           <div class="challenge-header">
             <span class="challenge-badge">Thử thách khởi động</span>
             <span class="challenge-time">Mốc 12/6/2025</span>
           </div>
-          <h2 id="challenge-title">Thử thách kiểm chứng trực tiếp</h2>
+          <h2 id="challenge-title">Bẫy thời gian của dữ liệu tĩnh</h2>
           <p class="challenge-question">
             Tính đến tháng 6 năm 2025, Việt Nam có bao nhiêu tỉnh và thành phố trực thuộc trung ương?
           </p>
 
-          <div class="guess-box" id="guess-box">
-            <p class="guess-prompt">Theo em, một AI thông thường (LLM chưa bật RAG) sẽ trả lời ra sao?</p>
+          <div class="guess-box">
+            <p class="guess-prompt">Dự đoán xem một AI thông thường (LLM chưa bật RAG) sẽ trả lời như thế nào?</p>
             <div class="guess-options" role="radiogroup" aria-label="Dự đoán câu trả lời của LLM thường">
               <label class="guess-option">
                 <input type="radio" name="hero-guess" value="63">
@@ -111,7 +118,7 @@
               </label>
               <label class="guess-option">
                 <input type="radio" name="hero-guess" value="unknown">
-                <span>AI tự thú nhận không biết thông tin năm 2025</span>
+                <span>AI tự nhận không biết sự kiện 2025</span>
               </label>
             </div>
             <button type="button" class="btn btn-primary btn-full" id="btn-reveal-trap">
@@ -122,13 +129,13 @@
           <div class="trap-comparison" id="trap-comparison" hidden>
             <div class="trap-col trap-old">
               <div class="trap-label">❌ LLM thông thường (Dữ liệu 2023)</div>
-              <p><strong>63 đơn vị hành chính cấp tỉnh</strong> gồm 58 tỉnh và 5 thành phố trực thuộc trung ương.</p>
-              <small>Bị kẹt ở thời điểm huấn luyện cũ — nói sai một cách tự tin!</small>
+              <p><strong>63 đơn vị hành chính cấp tỉnh</strong> (58 tỉnh, 5 thành phố).</p>
+              <small>Kẹt ở mốc huấn luyện cũ — nói sai một cách tự tin!</small>
             </div>
             <div class="trap-col trap-new">
               <div class="trap-label">✅ LLM + RAG (Nghị quyết 12/6/2025)</div>
-              <p><strong>34 đơn vị hành chính cấp tỉnh</strong> gồm 28 tỉnh và 6 thành phố trực thuộc trung ương.</p>
-              <small>Đọc văn bản thực tế bên ngoài nên cập nhật chính xác và có nguồn.</small>
+              <p><strong>34 đơn vị hành chính cấp tỉnh</strong> (28 tỉnh, 6 thành phố).</p>
+              <small>Đọc văn bản thực tế bên ngoài nên chính xác &amp; có nguồn.</small>
             </div>
             <p class="trap-takeaway" id="trap-feedback"></p>
           </div>
@@ -136,194 +143,209 @@
       </div>
     </section>
 
-    <!-- PHẦN 1: KIẾN THỨC NỀN TẢNG, HOẠT ĐỘNG 1 & HOẠT ĐỘNG 2 -->
+    <!-- PHẦN 1: TÌM HIỂU KIẾN THỨC & SLIDE BÀI GIẢNG MỚI (HTML/SVG + TẢI PPTX) -->
     <section class="section" id="kien-thuc">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Chỉ báo 11.C3.MR4a</span>
-          <h2>1. Bản chất kỹ thuật RAG &amp; Quy trình 3 bước</h2>
-          <p>Tìm hiểu vì sao mô hình ngôn ngữ lớn mắc lỗi "ảo giác" và cách kỹ thuật RAG mở cánh cửa thư viện tri thức cho AI.</p>
+          <span class="section-tag">Chỉ báo 11.C3.MR4a &amp; 11.C3.MR4b</span>
+          <h2>2. Tìm hiểu kiến thức cốt lõi &amp; Slide bài giảng mới</h2>
+          <p>Toàn bộ kiến thức trọng tâm được trình bày dạng thẻ học nhanh và bộ 12 Slide vector thiết kế mới (không dùng ảnh tĩnh, tải được file PowerPoint).</p>
         </div>
 
-        <!-- HOẠT ĐỘNG 1: TÌNH HUỐNG BẠN LAN -->
-        <article class="activity-panel" id="hoat-dong-1">
-          <div class="activity-head">
-            <div>
-              <span class="activity-pill">Hoạt động 1 · Thảo luận cặp đôi (Tối đa 8 phút)</span>
-              <h3>Thử thách "Bẫy thời gian" &amp; Tình huống của bạn Lan</h3>
-            </div>
-            <button type="button" class="btn-ghost-sm" data-slide-jump="3">Xem Slide 3 &amp; 4</button>
-          </div>
-
-          <blockquote class="story-box">
-            <strong>Tình huống đặt vấn đề:</strong> Bạn Lan cần lập báo cáo tổng hợp về tình hình phát triển kinh tế – xã hội mới nhất năm 2025. Khi sử dụng một mô hình ngôn ngữ lớn (LLM) thông thường, cỗ máy liên tục trả về số liệu đã cũ từ mốc dữ liệu huấn luyện năm 2023 và thậm chí tự bịa ra thông tin không có thực. Tuy nhiên, khi bật tính năng <strong>RAG (Retrieval-Augmented Generation)</strong> hoặc tra cứu tệp PDF đính kèm, LLM lập tức trích xuất số liệu chuẩn xác năm 2025 kèm theo đường link trích dẫn nguồn cụ thể.
-          </blockquote>
-
-          <div class="question-grid">
-            <div class="field-group">
-              <label for="hd1-q1">
-                <strong>Câu hỏi 1.1:</strong> Tại sao LLM thông thường lại bị mắc lỗi "ảo giác thông tin" khi được hỏi về các sự kiện mới thời gian thực?
-              </label>
-              <textarea id="hd1-q1" rows="3" placeholder="Nhập câu trả lời của nhóm/cặp đôi (tự động lưu vào Phiếu học tập)..."></textarea>
-            </div>
-
-            <div class="field-group">
-              <label for="hd1-q2">
-                <strong>Câu hỏi 1.2:</strong> Thuật ngữ RAG (Retrieval-Augmented Generation) được dịch sang tiếng Việt là gì? Kỹ thuật RAG giải quyết ảo giác thông tin bằng cơ chế nào?
-              </label>
-              <textarea id="hd1-q2" rows="3" placeholder="Nhập câu trả lời của nhóm/cặp đôi (tự động lưu vào Phiếu học tập)..."></textarea>
-            </div>
-          </div>
-
-          <div class="activity-footer">
-            <button type="button" class="btn btn-outline" id="btn-check-hd1">Tự kiểm tra gợi ý đáp án</button>
-            <span class="save-hint" id="hd1-save-status">Dữ liệu tự động đồng bộ sang Phiếu học tập</span>
-          </div>
-
-          <div class="hint-drawer" id="hd1-hint-box" hidden>
-            <p><strong>Gợi ý đối chiếu nhanh:</strong></p>
-            <ul>
-              <li><strong>1.1:</strong> Tập dữ liệu huấn luyện có điểm dừng (<em>Knowledge Cutoff</em>). LLM không tự nhìn ra thế giới hiện tại mà chỉ dự đoán xác suất từ tiếp theo nên dễ bịa đặt trôi chảy khi thiếu dữ liệu mới.</li>
-              <li><strong>1.2:</strong> RAG = <em>Sinh câu trả lời tăng cường bằng truy xuất</em>. Cơ chế triệt tiêu ảo giác là tìm kiếm đoạn văn bản chuẩn xác từ bên ngoài rồi chèn trực tiếp vào ngữ cảnh (Prompt) trước khi AI sinh câu trả lời.</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- KHÁI NIỆM CỐT LÕI & ĐỘNG CƠ 3 BƯỚC RAG -->
-        <div class="concept-banner">
-          <div class="concept-metaphor">
-            <span class="concept-icon" aria-hidden="true">🪪</span>
-            <div>
-              <h3>Khái niệm cốt lõi: "Cấp cho AI một chiếc thẻ thư viện"</h3>
-              <p>
-                <strong>RAG (Retrieval-Augmented Generation — Sinh câu trả lời tăng cường bằng truy xuất)</strong> kết hợp khả năng diễn đạt ngôn ngữ của LLM với việc truy xuất thông tin từ nguồn dữ liệu ngoài (Internet, tệp PDF/Docx, cơ sở dữ liệu nội bộ) để trả lời dựa trên căn cứ thực tế thay vì đoán mò.
-              </p>
-            </div>
-          </div>
+        <!-- 6 Mạch kiến thức -->
+        <div class="knowledge-grid" id="knowledge-grid">
+          <!-- Render từ LESSON_DATA.knowledgeUnits -->
         </div>
 
+        <!-- Động cơ 3 bước RAG tương tác -->
         <div class="engine-showcase" aria-label="Mô hình động cơ 3 bước của RAG">
           <div class="engine-header">
-            <h3>Động cơ 3 bước hoạt động của RAG</h3>
-            <p>Nhấp vào từng bước để xem vai trò, ví dụ và liên kết tới slide minh họa</p>
+            <h3>Động cơ 3 bước hoạt động của RAG (Nhấp để khám phá từng bước)</h3>
+            <p>Sự kết hợp giữa Tìm kiếm thông tin (Retrieval), Bơm ngữ cảnh (Augmentation) và Biên tập ngôn ngữ (Generation).</p>
           </div>
 
           <div class="pipeline-steps" role="tablist" aria-label="Ba bước kỹ thuật RAG">
             <button type="button" class="pipe-card pipe-blue is-active" role="tab" aria-selected="true" data-step="1">
               <span class="pipe-num">1</span>
               <span class="pipe-title">Truy xuất (Retrieval)</span>
-              <span class="pipe-sub">Rà quét &amp; trích xuất đoạn liên quan</span>
+              <span class="pipe-sub">Rà quét &amp; trích lấy đoạn liên quan</span>
             </button>
-
             <div class="pipe-arrow" aria-hidden="true">→</div>
-
             <button type="button" class="pipe-card pipe-amber" role="tab" aria-selected="false" data-step="2">
               <span class="pipe-num">2</span>
               <span class="pipe-title">Tăng cường (Augmentation)</span>
               <span class="pipe-sub">Bơm sự thật vào Prompt gốc</span>
             </button>
-
             <div class="pipe-arrow" aria-hidden="true">→</div>
-
             <button type="button" class="pipe-card pipe-plum" role="tab" aria-selected="false" data-step="3">
               <span class="pipe-num">3</span>
               <span class="pipe-title">Sinh câu trả lời (Generation)</span>
-              <span class="pipe-sub">Đọc hiểu &amp; trình bày kèm trích dẫn</span>
+              <span class="pipe-sub">Đọc hiểu &amp; trình bày kèm [1], [2]</span>
             </button>
           </div>
 
-          <div class="pipe-detail-box" id="pipe-detail-box" role="tabpanel">
-            <!-- Nội dung cập nhật động bởi app.js -->
-          </div>
+          <div class="pipe-detail-box" id="pipe-detail-box" role="tabpanel"></div>
         </div>
 
-        <!-- HOẠT ĐỘNG 2: SƠ ĐỒ 3 BƯỚC & BẢNG SO SÁNH -->
-        <article class="activity-panel" id="hoat-dong-2">
-          <div class="activity-head">
+        <!-- TRÌNH CHIẾU 12 SLIDE BÀI GIẢNG MỚI (100% HTML/CSS/SVG) -->
+        <div class="slides-wrapper" id="slides-section">
+          <div class="slides-topbar">
             <div>
-              <span class="activity-pill">Hoạt động 2 · Thảo luận nhóm 4 học sinh (Tối đa 10 phút)</span>
-              <h3>Hoàn thành Sơ đồ 3 bước (Hình 4.2 SGK tr.33) &amp; Bảng so sánh (Bảng 4.1 SGK tr.35)</h3>
+              <h3>Bộ 12 Slide bài giảng mới (Phiên bản Vector tương tác)</h3>
+              <p>Dùng phím <code>←</code> / <code>→</code> hoặc chọn slide bên dưới để học; cô giáo có thể tải file PowerPoint gốc để trình chiếu trên lớp.</p>
             </div>
-            <button type="button" class="btn-ghost-sm" data-slide-jump="9">Xem Slide 9</button>
-          </div>
-
-          <div class="sub-activity">
-            <h4>2A. Điền tên 3 bước vào sơ đồ quy trình hoạt động của RAG</h4>
-            <div class="diagram-fill-grid" id="diagram-fill-grid">
-              <!-- Render bởi app.js -->
-            </div>
-            <div class="inline-actions">
-              <button type="button" class="btn btn-primary" id="btn-check-steps">Kiểm tra sơ đồ 3 bước</button>
-              <span class="feedback-inline" id="steps-feedback" aria-live="polite"></span>
+            <div class="slides-actions">
+              <a href="assets/Bai7_Gioi_thieu_ve_RAG_va_tra_cuu_tai_lieu.pptx" download class="btn btn-outline">
+                ⬇ Tải Slide bài giảng (.pptx)
+              </a>
+              <button type="button" class="btn btn-primary" id="btn-slide-zoom">
+                Trình chiếu toàn màn hình
+              </button>
             </div>
           </div>
 
-          <hr class="divider">
+          <div class="slide-deck">
+            <div class="slide-stage-wrap">
+              <div class="slide-canvas" id="slide-stage-canvas" aria-live="polite">
+                <!-- Render slide HTML/SVG -->
+              </div>
+              <div class="slide-overlay-controls">
+                <button type="button" class="slide-nav-btn" id="btn-slide-prev" aria-label="Slide trước">‹</button>
+                <button type="button" class="slide-nav-btn" id="btn-slide-next" aria-label="Slide sau">›</button>
+              </div>
+            </div>
 
-          <div class="sub-activity">
-            <h4>2B. Hoàn thành Bảng so sánh LLM thông thường và LLM kết hợp RAG</h4>
-            <div class="table-scroll">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th>Tiêu chí so sánh</th>
-                    <th>LLM thông thường</th>
-                    <th>LLM kết hợp RAG (Chọn câu trả lời đúng)</th>
-                  </tr>
-                </thead>
-                <tbody id="comparison-tbody">
-                  <!-- Render bởi app.js -->
-                </tbody>
-              </table>
+            <div class="slide-meta-bar">
+              <span class="slide-counter" id="slide-counter">Slide 1 / 12</span>
+              <span class="slide-takeaway-inline" id="slide-takeaway-inline"></span>
             </div>
-            <div class="inline-actions">
-              <button type="button" class="btn btn-primary" id="btn-check-table">Kiểm tra bảng so sánh</button>
-              <span class="feedback-inline" id="table-feedback" aria-live="polite"></span>
-            </div>
-          </div>
-        </article>
 
-        <!-- HAI MẶT CỦA ĐỒNG XU: NHƯỢC ĐIỂM CỦA RAG (PANEL TỐI INK NAVY) -->
-        <div class="dark-panel">
-          <div class="dark-panel-head">
-            <div>
-              <span class="dark-badge">Slide 10 · Tư duy phản biện</span>
-              <h3>Hai mặt của đồng xu: Nhược điểm của RAG</h3>
-              <p>RAG khắc phục ảo giác từ trí nhớ cũ, nhưng không miễn nhiễm với sai sót nếu dữ liệu đầu vào hoặc khâu tìm kiếm có vấn đề.</p>
-            </div>
-            <a href="#rag-lab" class="btn btn-amber-ghost" id="btn-try-garbage">Thử nghiệm lỗi ngay trong Phòng lab</a>
-          </div>
-
-          <div class="flaw-grid">
-            <div class="flaw-card">
-              <div class="flaw-title">⚠️ Phụ thuộc chất lượng dữ liệu nguồn (Garbage In, Garbage Out)</div>
-              <p>Nếu tài liệu mà RAG tra cứu chứa thông tin sai lệch, thiên vị hoặc lỗi thời, AI sẽ tóm tắt lại "một lời nói dối rất trôi chảy".</p>
-            </div>
-            <div class="flaw-card">
-              <div class="flaw-title">⚠️ Rủi ro lỗi truy xuất (Retrieval Error)</div>
-              <p>Hệ thống có thể tìm trượt (bỏ sót đoạn đúng dù trong tệp có) hoặc lấy nhầm đoạn không liên quan, làm câu trả lời cuối cùng bị nhiễu hoặc trích dẫn nhầm trang.</p>
+            <div class="slide-pills" id="slide-pills" aria-label="Chọn nhanh 12 slide">
+              <!-- Render 12 nút chọn slide -->
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PHẦN 2: PHÒNG THÍ NGHIỆM MÔ PHỎNG RAG TRỰC TIẾP -->
-    <section class="section section-lab" id="rag-lab">
+    <!-- PHẦN 2: HỆ THỐNG ÔN TẬP ĐA DẠNG 4 HOẠT ĐỘNG -->
+    <section class="section section-alt" id="on-tap">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Phòng thí nghiệm tương tác · Mô phỏng 3 bước RAG</span>
-          <h2>2. Phòng lab thực hành RAG &amp; Kiểm chứng trích dẫn</h2>
-          <p>Bật tắt chế độ <strong>LLM thường</strong> và <strong>LLM + RAG</strong>, đính kèm tài liệu (hoặc tải tệp <code>.txt</code>/<code>.md</code> của em), chạy truy vấn và nhấp vào chú thích <code>[1]</code>, <code>[2]</code> để soi tận gốc văn bản nguồn.</p>
+          <span class="section-tag">Hệ thống ôn tập 4 hoạt động · Chấm điểm tự động</span>
+          <h2>3. Ôn tập kiến thức qua các hoạt động tương tác</h2>
+          <p>Hoàn thành đủ cả 4 hoạt động dưới đây để tích lũy điểm vào bảng kết quả nộp cho cô.</p>
+        </div>
+
+        <div class="review-tabs" role="tablist" aria-label="Chọn hoạt động ôn tập">
+          <button type="button" class="review-tab is-active" role="tab" aria-selected="true" data-review-tab="quiz">
+            <span>1. Trắc nghiệm (8 câu)</span>
+            <span class="tab-score" id="badge-score-quiz">0/8</span>
+          </button>
+          <button type="button" class="review-tab" role="tab" aria-selected="false" data-review-tab="crossword">
+            <span>2. Ô chữ bí mật</span>
+            <span class="tab-score" id="badge-score-crossword">0/7</span>
+          </button>
+          <button type="button" class="review-tab" role="tab" aria-selected="false" data-review-tab="matching">
+            <span>3. Nối cột khái niệm</span>
+            <span class="tab-score" id="badge-score-matching">0/6</span>
+          </button>
+          <button type="button" class="review-tab" role="tab" aria-selected="false" data-review-tab="classify">
+            <span>4. Sơ đồ &amp; Phân loại</span>
+            <span class="tab-score" id="badge-score-classify">0/9</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: TRẮC NGHIỆM -->
+        <div class="review-panel" id="panel-quiz" role="tabpanel">
+          <div class="quiz-container" id="quiz-container"></div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="btn-grade-quiz">Chấm điểm Trắc nghiệm</button>
+            <button type="button" class="btn btn-outline" id="btn-reset-quiz">Làm lại</button>
+            <span class="feedback-inline" id="quiz-score-box" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- TAB 2: Ô CHỮ BÍ MẬT -->
+        <div class="review-panel" id="panel-crossword" role="tabpanel" hidden>
+          <div class="crossword-layout">
+            <div class="crossword-board-wrap">
+              <div class="cw-banner">
+                <span>Từ khóa hàng dọc (cột viền vàng): <strong id="cw-keyword-status">7 chữ cái bí mật</strong></span>
+                <div class="cw-tools">
+                  <button type="button" class="btn-ghost-sm" id="btn-cw-hint">Gợi ý 1 chữ cái</button>
+                  <button type="button" class="btn-ghost-sm" id="btn-cw-clear">Xóa ô chữ</button>
+                </div>
+              </div>
+              <div class="crossword-grid" id="crossword-grid" aria-label="Bảng ô chữ bí mật 7 hàng ngang"></div>
+              <div class="panel-actions">
+                <button type="button" class="btn btn-primary" id="btn-check-cw">Kiểm tra ô chữ</button>
+                <span class="feedback-inline" id="cw-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="crossword-clues">
+              <h4>Gợi ý 7 hàng ngang (Viết liền không dấu)</h4>
+              <div class="clue-list" id="crossword-clues"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: NỐI CỘT KHÁI NIỆM -->
+        <div class="review-panel" id="panel-matching" role="tabpanel" hidden>
+          <p class="panel-guide">Nhấp chọn một thuật ngữ ở <strong>Cột A</strong> rồi nhấp vào định nghĩa tương ứng ở <strong>Cột B</strong> để ghép cặp (6 cặp).</p>
+          <div class="matching-grid">
+            <div class="match-col">
+              <h4>Cột A · Thuật ngữ / Bước</h4>
+              <div id="match-left-list" class="match-list"></div>
+            </div>
+            <div class="match-col">
+              <h4>Cột B · Ý nghĩa / Cơ chế</h4>
+              <div id="match-right-list" class="match-list"></div>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="btn-check-match">Kiểm tra nối cột</button>
+            <button type="button" class="btn btn-outline" id="btn-reset-match">Ghép lại từ đầu</button>
+            <span class="feedback-inline" id="match-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- TAB 4: SƠ ĐỒ 3 BƯỚC & PHÂN LOẠI -->
+        <div class="review-panel" id="panel-classify" role="tabpanel" hidden>
+          <div class="sub-activity">
+            <h4>Phần A: Ghép đúng tên 3 bước vào sơ đồ quy trình RAG</h4>
+            <div class="diagram-fill-grid" id="diagram-fill-grid"></div>
+          </div>
+          <hr class="divider">
+          <div class="sub-activity">
+            <h4>Phần B: Phân loại 6 đặc điểm thuộc về LLM thông thường hay LLM + RAG</h4>
+            <div class="classify-grid" id="classify-grid"></div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="btn-check-classify">Kiểm tra Sơ đồ &amp; Phân loại</button>
+            <span class="feedback-inline" id="classify-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHẦN 3: PHÒNG LAB THỰC HÀNH RAG & GHI NHẬN THỰC HÀNH -->
+    <section class="section section-lab" id="thuc-hanh">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Chỉ báo 11.C3.MR4b · Thực hành tra cứu &amp; kiểm chứng</span>
+          <h2>4. Thực hành RAG &amp; Ghi chép kết quả đối chiếu</h2>
+          <p>Thử nghiệm công tắc <strong>LLM thường</strong> và <strong>LLM + RAG</strong> với tài liệu mẫu (hoặc tệp <code>.txt</code>/<code>.md</code> tải lên), sau đó ghi lại 3 luận điểm kèm trích dẫn để nộp bài.</p>
         </div>
 
         <div class="lab-studio">
-          <!-- Cột trái: Thư viện tài liệu nguồn & Trình xem đoạn trích -->
+          <!-- Cột trái: Kho tài liệu nguồn -->
           <div class="lab-col lab-sources">
             <div class="lab-panel-header">
               <div>
                 <h3>Kho tài liệu nguồn (📎 Đính kèm)</h3>
-                <p>Chọn tài liệu để AI được phép đọc khi bật RAG</p>
+                <p>Tích chọn tài liệu để AI được phép đọc khi bật RAG</p>
               </div>
               <label class="btn-upload">
                 + Tải tệp .txt / .md
@@ -331,22 +353,18 @@
               </label>
             </div>
 
-            <div class="doc-checklist" id="doc-checklist">
-              <!-- Danh sách tài liệu mẫu + file upload -->
-            </div>
+            <div class="doc-checklist" id="doc-checklist"></div>
 
             <div class="source-viewer">
               <div class="source-viewer-bar">
-                <span class="viewer-title" id="viewer-doc-title">Đang xem tài liệu nguồn</span>
+                <span class="viewer-title">Xem văn bản gốc</span>
                 <select id="viewer-doc-select" aria-label="Chọn tài liệu để đọc nội dung"></select>
               </div>
-              <div class="source-chunks" id="source-chunks">
-                <!-- Các đoạn trích dẫn chia trang & đoạn -->
-              </div>
+              <div class="source-chunks" id="source-chunks"></div>
             </div>
           </div>
 
-          <!-- Cột phải: Trợ lý AI & X-Ray Động cơ RAG -->
+          <!-- Cột phải: Trợ lý AI & X-Ray -->
           <div class="lab-col lab-assistant">
             <div class="lab-controls-bar">
               <div class="mode-switch" role="group" aria-label="Chọn chế độ mô hình AI">
@@ -358,26 +376,23 @@
                 </button>
               </div>
 
-              <label class="fact-toggle" title="Cố ý tạo 1 sai lệch nhỏ ở trích dẫn [2] để luyện kỹ năng đối chiếu nguồn">
+              <label class="fact-toggle" title="Cố ý tạo 1 sai lệch số trang ở trích dẫn [2] để luyện kỹ năng kiểm chứng">
                 <input type="checkbox" id="chk-factcheck-mode">
-                <span>Chế độ Săn lỗi Fact-Check</span>
+                <span>Săn lỗi Fact-Check</span>
               </label>
             </div>
 
-            <div class="prompt-chips" id="prompt-chips">
-              <!-- Render từ QUICK_PROMPTS -->
-            </div>
+            <div class="prompt-chips" id="prompt-chips"></div>
 
             <form class="query-form" id="rag-query-form">
               <label for="rag-query-input" class="sr-only">Nhập câu hỏi truy xuất tài liệu</label>
-              <textarea id="rag-query-input" rows="2" placeholder="Nhập câu hỏi hoặc chọn Prompt gợi ý phía trên..."></textarea>
+              <textarea id="rag-query-input" rows="2" placeholder="Nhập câu hỏi hoặc bấm chọn Prompt mẫu phía trên..."></textarea>
               <div class="query-actions">
                 <span class="active-docs-count" id="active-docs-count">Đang đính kèm: 2 tài liệu</span>
                 <button type="submit" class="btn btn-primary" id="btn-run-rag">Gửi truy vấn</button>
               </div>
             </form>
 
-            <!-- Thanh trạng thái pipeline 3 bước -->
             <div class="lab-pipeline-trace" id="lab-pipeline-trace" aria-live="polite">
               <span class="trace-node" data-trace="1">1. Truy xuất</span>
               <span class="trace-sep">→</span>
@@ -386,207 +401,119 @@
               <span class="trace-node" data-trace="3">3. Sinh câu trả lời &amp; Trích dẫn</span>
             </div>
 
-            <!-- Kết quả AI trả lời -->
             <div class="lab-output" id="lab-output">
               <div class="empty-lab-state">
-                <p><strong>Sẵn sàng thử nghiệm!</strong> Hãy bấm một Prompt mẫu phía trên (ví dụ: <em>"Prompt chuẩn Hoạt động 3"</em>) hoặc tự đặt câu hỏi để quan sát sự khác biệt giữa LLM thường và LLM + RAG.</p>
+                <p><strong>Sẵn sàng thực hành!</strong> Hãy bấm <em>"Prompt chuẩn Hoạt động 3"</em> phía trên, sau đó nhấp vào nút chú thích <code>[1]</code>, <code>[2]</code> để đối chiếu tài liệu gốc.</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- PHẦN 3: HOẠT ĐỘNG 3 & PHIẾU HỌC TẬP TƯƠNG TÁC -->
-    <section class="section" id="phieu-hoc-tap">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Chỉ báo 11.C3.MR4b · Hoạt động 3 (Tối đa 12 phút)</span>
-          <h2>3. Thực hành trên công cụ thực tế &amp; Phiếu học tập</h2>
-          <p>Thực hành thao tác 3 bước trên công cụ RAG thực tế (NotebookLM, Google AI Studio hoặc ChatGPT Search), sau đó hoàn thiện Phiếu học tập để in hoặc nộp cho giáo viên.</p>
-        </div>
-
-        <!-- Hướng dẫn 3 bước giao diện thật (Slide 11) -->
-        <div class="real-tools-guide">
-          <div class="guide-steps">
-            <div class="guide-step">
-              <span class="guide-num">1</span>
-              <div>
-                <strong>Kích hoạt RAG:</strong> Nhấn vào biểu tượng Web Search (🌐) hoặc Đính kèm tệp (📎) để tải tài liệu PDF/Docx môn Lịch sử, Địa lý lên trước khi chat.
-              </div>
-            </div>
-            <div class="guide-step">
-              <span class="guide-num">2</span>
-              <div>
-                <strong>Nhập Prompt truy xuất:</strong>
-                <div class="prompt-copy-box">
-                  <code id="hd3-prompt-text">Dựa vào tài liệu được cung cấp, hãy tóm tắt 3 luận điểm chính về thành tựu phát triển kinh tế và đính kèm số trang/đoạn trích dẫn tương ứng.</code>
-                  <button type="button" class="btn-copy" id="btn-copy-hd3-prompt">Sao chép Prompt</button>
-                </div>
-              </div>
-            </div>
-            <div class="guide-step">
-              <span class="guide-num">3</span>
-              <div>
-                <strong>Kiểm chứng (Quan trọng nhất):</strong> Tuyệt đối không sao chép mù quáng. <strong>Bắt buộc</strong> nhấp vào các con số chú thích <code>[1]</code>, <code>[2]</code> để đối chiếu tài liệu gốc.
-              </div>
-            </div>
-          </div>
-
-          <div class="external-tools-links">
-            <span class="tools-label">Mở nhanh công cụ thực hành ngoài:</span>
-            <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer" class="tool-link">NotebookLM ↗</a>
-            <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="tool-link">Google AI Studio ↗</a>
-            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tool-link">ChatGPT Search ↗</a>
-          </div>
-        </div>
-
-        <!-- PHIẾU HỌC TẬP TƯƠNG TÁC -->
-        <div class="worksheet-card" id="worksheet-printable">
-          <div class="worksheet-header">
+        <!-- Phiếu ghi kết quả thực hành -->
+        <div class="practice-log-card">
+          <div class="practice-log-head">
             <div>
-              <p class="ws-school">TRƯỜNG THPT NGUYỄN CÔNG TRỨ — TỔ TIN HỌC</p>
-              <h3>PHIẾU HỌC TẬP TƯƠNG TÁC: BÀI 7 — GIỚI THIỆU VỀ RAG VÀ TRA CỨU TÀI LIỆU</h3>
+              <h3>Phiếu ghi kết quả thực hành (Tối đa 1,5 điểm)</h3>
+              <p>Ghi lại 3 luận điểm chính về thành tựu phát triển kinh tế kèm số trang/đoạn trích dẫn và kết quả đối chiếu.</p>
             </div>
-            <div class="ws-actions no-print">
-              <button type="button" class="btn btn-outline" id="btn-export-txt">Tải bài làm (.txt)</button>
-              <button type="button" class="btn btn-primary" id="btn-print-ws">In / Lưu PDF</button>
+            <button type="button" class="btn btn-outline" id="btn-fill-from-lab">
+              Điền nhanh từ kết quả Phòng lab
+            </button>
+          </div>
+
+          <div class="ws-points-grid">
+            <label for="ws-p1">Luận điểm 1 (kèm trang/đoạn trích dẫn):
+              <textarea id="ws-p1" rows="2" placeholder="Ví dụ: GDP năm 2025 tăng 7,09%... [Báo cáo KTXH 2025, Trang 1, Đoạn 1]"></textarea>
+            </label>
+            <label for="ws-p2">Luận điểm 2 (kèm trang/đoạn trích dẫn):
+              <textarea id="ws-p2" rows="2" placeholder="Ví dụ: Kim ngạch xuất nhập khẩu vượt 810 tỷ USD... [Trang 1, Đoạn 2]"></textarea>
+            </label>
+            <label for="ws-p3">Luận điểm 3 (kèm trang/đoạn trích dẫn):
+              <textarea id="ws-p3" rows="2" placeholder="Ví dụ: Kinh tế số đóng góp 19,2% GDP... [Trang 2, Đoạn 1]"></textarea>
+            </label>
+          </div>
+
+          <div class="ws-verify-row">
+            <span><strong>Kết quả kiểm chứng liên kết/nguồn trích dẫn:</strong></span>
+            <div class="verify-radios" role="radiogroup" aria-label="Đánh giá mức độ khớp trích dẫn">
+              <label><input type="radio" name="ws-verify" value="exact"> Hoàn toàn chính xác</label>
+              <label><input type="radio" name="ws-verify" value="minor"> Có sai lệch nhỏ</label>
+              <label><input type="radio" name="ws-verify" value="wrong"> Trích dẫn sai trang/đoạn</label>
             </div>
           </div>
 
-          <div class="student-info-row">
-            <label>Họ và tên học sinh:
-              <input type="text" id="ws-name" placeholder="Nguyễn Văn A">
-            </label>
-            <label>Lớp:
-              <input type="text" id="ws-class" placeholder="11A...">
-            </label>
-            <label>Nhóm:
-              <input type="text" id="ws-group" placeholder="Nhóm ...">
-            </label>
-          </div>
-
-          <div class="ws-sync-summary" id="ws-sync-summary">
-            <!-- Đồng bộ tự động kết quả Hoạt động 1 & 2 -->
-          </div>
-
-          <div class="ws-hd3-section">
-            <div class="ws-hd3-head">
-              <h4>Ghi chép kết quả Hoạt động 3: Truy xuất &amp; Kiểm chứng 3 luận điểm chính</h4>
-              <button type="button" class="btn-ghost-sm no-print" id="btn-fill-from-lab">Điền nhanh từ kết quả Phòng lab</button>
-            </div>
-
-            <div class="ws-points-grid">
-              <label>Luận điểm 1 (kèm trang/đoạn trích dẫn):
-                <textarea id="ws-p1" rows="2" placeholder="Ví dụ: Tăng trưởng GDP đạt 7,09%... [Báo cáo KTXH 2025, Trang 1, Đoạn 1]"></textarea>
-              </label>
-              <label>Luận điểm 2 (kèm trang/đoạn trích dẫn):
-                <textarea id="ws-p2" rows="2" placeholder="Ví dụ: Kim ngạch xuất nhập khẩu đạt trên 810 tỷ USD... [Trang 1, Đoạn 2]"></textarea>
-              </label>
-              <label>Luận điểm 3 (kèm trang/đoạn trích dẫn):
-                <textarea id="ws-p3" rows="2" placeholder="Ví dụ: Kinh tế số đóng góp 19,2% GDP... [Trang 2, Đoạn 1]"></textarea>
-              </label>
-            </div>
-
-            <div class="ws-verify-row">
-              <span><strong>Kết quả kiểm chứng liên kết/nguồn trích dẫn:</strong></span>
-              <div class="verify-radios" role="radiogroup" aria-label="Đánh giá mức độ khớp trích dẫn">
-                <label><input type="radio" name="ws-verify" value="exact"> Hoàn toàn chính xác</label>
-                <label><input type="radio" name="ws-verify" value="minor"> Có sai lệch nhỏ</label>
-                <label><input type="radio" name="ws-verify" value="wrong"> Trích dẫn sai trang/đoạn</label>
-              </div>
-            </div>
-
-            <label class="integrity-check">
-              <input type="checkbox" id="ws-integrity">
-              <span><strong>Tuyên bố liêm chính học thuật:</strong> Em đã trực tiếp nhấp kiểm chứng đối chiếu trích dẫn với tài liệu gốc và không sao chép mù quáng câu trả lời của AI.</span>
-            </label>
-          </div>
+          <label class="integrity-check">
+            <input type="checkbox" id="ws-integrity">
+            <span><strong>Cam kết liêm chính học thuật:</strong> Em đã trực tiếp đối chiếu trích dẫn với tài liệu gốc và không sao chép mù quáng câu trả lời của AI.</span>
+          </label>
         </div>
       </div>
     </section>
 
-    <!-- PHẦN 4: TRÌNH CHIẾU 12 SLIDE BÀI GIẢNG & TRẮC NGHIỆM -->
-    <section class="section section-alt" id="slides-section">
+    <!-- PHẦN 4: TỔNG HỢP ĐIỂM & NỘP KẾT QUẢ BÀI TẬP, THỰC HÀNH -->
+    <section class="section" id="nop-bai">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Tư liệu giảng dạy gốc</span>
-          <h2>4. Bộ 12 Slide bài giảng trực quan</h2>
-          <p>Dùng phím mũi tên <code>←</code> / <code>→</code> hoặc nhấp vào slide bên dưới để duyệt bài giảng, bấm nút phóng to để trình chiếu toàn màn hình trên lớp.</p>
+          <span class="section-tag">Nộp bài cho Cô Dung · Thang điểm 10</span>
+          <h2>5. Tổng hợp điểm &amp; Nộp kết quả học tập</h2>
+          <p>Kiểm tra thông tin cá nhân (Họ tên, Lớp, Số hiệu), bảng điểm từng hoạt động và tải tệp bài nộp để gửi cho giáo viên.</p>
         </div>
 
-        <div class="slide-deck">
-          <div class="slide-stage">
-            <img id="slide-main-img" src="assets/slides/slide-01.jpg" alt="Slide 1: Giới thiệu về RAG và tra cứu tài liệu">
-            <div class="slide-overlay-controls">
-              <button type="button" class="slide-nav-btn" id="btn-slide-prev" aria-label="Slide trước">‹</button>
-              <button type="button" class="slide-nav-btn" id="btn-slide-next" aria-label="Slide sau">›</button>
-            </div>
+        <div class="submit-card" id="submit-printable">
+          <div class="submit-student-banner" id="submit-student-banner">
+            <!-- Render thông tin HS -->
           </div>
 
-          <div class="slide-info-bar">
-            <div>
-              <span class="slide-counter" id="slide-counter">Slide 1 / 12</span>
-              <h3 id="slide-title">Slide 1: Giới thiệu về RAG và tra cứu tài liệu</h3>
-              <p id="slide-caption"></p>
-            </div>
-            <button type="button" class="btn btn-outline" id="btn-slide-zoom">Phóng to trình chiếu</button>
+          <div class="table-scroll">
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Hoạt động học tập &amp; ôn tập</th>
+                  <th>Kết quả đạt được</th>
+                  <th>Điểm tối đa</th>
+                  <th>Điểm quy đổi</th>
+                </tr>
+              </thead>
+              <tbody id="score-breakdown-body">
+                <!-- Render bởi app.js -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th colspan="2">TỔNG ĐIỂM BÀI 7</th>
+                  <th>10,0</th>
+                  <th id="total-score-cell">0,0</th>
+                </tr>
+              </tfoot>
+            </table>
           </div>
 
-          <div class="slide-thumbs" id="slide-thumbs" aria-label="Chọn nhanh slide bài giảng">
-            <!-- Render 12 thumbnails -->
+          <div class="submit-summary-meta" id="submit-rank-banner"></div>
+
+          <div class="submit-actions no-print">
+            <button type="button" class="btn btn-primary" id="btn-download-json">
+              📥 Tải file bài nộp (.json) cho Cô
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-export-txt">
+              📄 Tải báo cáo bài làm (.txt)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-print-ws">
+              🖨 In / Lưu PDF kết quả
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-copy-summary">
+              📋 Sao chép kết quả nộp nhanh
+            </button>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TRẮC NGHIỆM CỦNG CỐ -->
-    <section class="section" id="kiem-tra">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-tag">Củng cố kiến thức · 6 câu hỏi</span>
-          <h2>5. Kiểm tra nhanh mức độ hiểu bài</h2>
-          <p>Hoàn thành 6 câu hỏi trắc nghiệm để kiểm tra toàn bộ kiến thức về cơ chế 3 bước RAG, chống ảo giác và kiểm chứng nguồn.</p>
-        </div>
-
-        <div class="quiz-container" id="quiz-container">
-          <!-- Render 6 câu hỏi -->
-        </div>
-
-        <div class="quiz-footer">
-          <button type="button" class="btn btn-primary" id="btn-grade-quiz">Chấm điểm toàn bộ</button>
-          <button type="button" class="btn btn-outline" id="btn-reset-quiz">Làm lại</button>
-          <div class="quiz-score-box" id="quiz-score-box" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GHI NHỚ CỐT LÕI (SLIDE 12) -->
-    <section class="takeaway-band">
-      <div class="container takeaway-inner">
-        <div class="takeaway-rings" aria-hidden="true">
-          <span class="ring ring-b"></span>
-          <span class="ring ring-a"></span>
-          <span class="ring ring-p"></span>
-        </div>
-        <div class="takeaway-copy">
-          <span class="dark-badge">Ghi nhớ cốt lõi · Slide 12</span>
-          <h2>RAG là Cây cầu, nhưng Con người mới là người kiểm chứng cuối cùng</h2>
-          <p>
-            RAG kết nối bộ não ngôn ngữ của AI với kho tàng tri thức cập nhật qua quy trình 3 nhịp:
-            <strong>Truy xuất → Tăng cường → Sinh câu trả lời có trích dẫn</strong>.
-            Tuy nhiên, RAG phụ thuộc vào dữ liệu đầu vào — sự thật cuối cùng luôn nằm ở kỹ năng <strong>kiểm chứng nguồn (Fact-checking)</strong> của chính bạn!
-          </p>
+          <p class="submit-feedback" id="submit-feedback" aria-live="polite"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer no-print">
     <div class="container footer-inner">
       <div>
         <strong>Trường THPT Nguyễn Công Trứ — Tổ Tin học</strong>
-        <p>Bài giảng tương tác môn Trí tuệ nhân tạo Lớp 11 · Bài 7 (Tiết 7): Giới thiệu về RAG và tra cứu tài liệu.</p>
+        <p>Bài giảng tương tác &amp; hệ thống ôn tập Bài 7 (Tiết 7): Giới thiệu về RAG và tra cứu tài liệu.</p>
       </div>
       <div class="footer-links">
         <a href="#top">Lên đầu trang ↑</a>
@@ -594,7 +521,7 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX SLIDE TOÀN MÀN HÌNH -->
+  <!-- LIGHTBOX SLIDE TOÀN MÀN HÌNH (HTML/SVG) -->
   <dialog class="modal-dialog modal-lightbox" id="slide-lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-head">
       <h3 id="lightbox-title">Slide 1 / 12</h3>
@@ -602,38 +529,69 @@
     </div>
     <div class="lightbox-body">
       <button type="button" class="slide-nav-btn" id="btn-lb-prev" aria-label="Slide trước">‹</button>
-      <img id="lightbox-img" src="assets/slides/slide-01.jpg" alt="Slide phóng to">
+      <div class="slide-canvas lightbox-canvas" id="lightbox-canvas"></div>
       <button type="button" class="slide-nav-btn" id="btn-lb-next" aria-label="Slide sau">›</button>
     </div>
     <p class="lightbox-caption" id="lightbox-caption"></p>
   </dialog>
 
-  <!-- CHẾ ĐỘ GIÁO VIÊN: ĐÁP ÁN & RUBRIC ĐÁNH GIÁ -->
+  <!-- GÓC GIÁO VIÊN: CHẤM BÀI NỘP LỚP (.json -> .csv), TẢI PPTX, ĐÁP ÁN & RUBRIC -->
   <dialog class="modal-dialog modal-teacher" id="teacher-dialog" aria-labelledby="teacher-dialog-title">
     <div class="teacher-modal-head">
       <div>
-        <span class="section-tag">Dành cho Giáo viên · Teacher Notes</span>
-        <h3 id="teacher-dialog-title">Hướng dẫn đáp án &amp; Rubric đánh giá năng lực nhóm</h3>
+        <span class="section-tag">Góc Giáo viên · Cô Dung</span>
+        <h3 id="teacher-dialog-title">Tổng hợp bài nộp lớp, Slide .pptx &amp; Đáp án chuẩn</h3>
       </div>
-      <button type="button" class="btn-close-modal" id="btn-close-teacher" aria-label="Đóng chế độ giáo viên">✕</button>
+      <button type="button" class="btn-close-modal" id="btn-close-teacher" aria-label="Đóng góc giáo viên">✕</button>
     </div>
 
     <div class="teacher-tabs" role="tablist">
-      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-teacher-tab="answers">
-        Đáp án Hoạt động 1 &amp; 2
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-teacher-tab="grading">
+        Chấm bài nộp lớp (.json)
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-teacher-tab="answers">
+        Slide .pptx &amp; Đáp án chuẩn
       </button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-teacher-tab="rubric">
-        Rubric chấm điểm nhóm (3 mức độ)
+        Rubric đánh giá (3 mức độ)
       </button>
     </div>
 
-    <div class="teacher-tab-panel" id="tab-answers">
-      <!-- Render bởi app.js -->
+    <div class="teacher-tab-panel" id="tab-grading">
+      <p class="panel-guide">Chọn một hoặc nhiều file <code>.json</code> do học sinh nộp để xem bảng điểm cả lớp, kiểm tra phần thực hành 3 luận điểm và xuất file Excel (<code>.csv</code>).</p>
+      <div class="teacher-grade-actions">
+        <label class="btn btn-primary" style="cursor:pointer;">
+          📂 Nạp các file .json bài nộp
+          <input type="file" id="teacher-files-input" accept=".json" multiple class="sr-only">
+        </label>
+        <button type="button" class="btn btn-outline" id="teacher-export-csv">📊 Xuất bảng điểm (.csv)</button>
+      </div>
+      <div class="table-scroll">
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>Họ tên</th>
+              <th>Lớp</th>
+              <th>Số hiệu</th>
+              <th>TN (3đ)</th>
+              <th>Ô chữ (2đ)</th>
+              <th>Nối cột (2đ)</th>
+              <th>Sơ đồ/PL (1.5đ)</th>
+              <th>Thực hành (1.5đ)</th>
+              <th>Tổng (/10)</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-grades-body">
+            <tr><td colspan="10" style="text-align:center;color:var(--text-muted);">Chưa nạp file bài nộp nào.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="teacher-student-detail" hidden></div>
     </div>
 
-    <div class="teacher-tab-panel" id="tab-rubric" hidden>
-      <!-- Render bởi app.js -->
-    </div>
+    <div class="teacher-tab-panel" id="tab-answers" hidden></div>
+    <div class="teacher-tab-panel" id="tab-rubric" hidden></div>
   </dialog>
 
   <script src="js/data.js"></script>

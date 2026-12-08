@@ -1,12 +1,12 @@
 # Bài 7 (Tiết 7): Giới thiệu về RAG và tra cứu tài liệu
 
-Trang web bài giảng tương tác và phòng thí nghiệm thực hành cho học sinh lớp 11 — **Trường THPT Nguyễn Công Trứ (Tổ Tin học)**.
+Trang web học tập, ôn tập đa hoạt động, thực hành RAG và nộp kết quả cho học sinh lớp 11 — **Trường THPT Nguyễn Công Trứ (Tổ Tin học)**.
 
-- **Trang web bài giảng trực tuyến (GitHub Pages):** https://codungtinhoc.github.io/bai7-rag-tra-cuu-tai-lieu/
-- **Chuẩn đầu ra:** Chỉ báo `11.C3.MR4a` (Bản chất & quy trình 3 bước RAG) và `11.C3.MR4b` (Thao tác tra cứu & kiểm chứng tài liệu).
+- **Trang web trực tuyến (GitHub Pages):** https://codungtinhoc.github.io/bai7-rag-tra-cuu-tai-lieu/
+- **Slide bài giảng mới (.pptx):** [assets/Bai7_Gioi_thieu_ve_RAG_va_tra_cuu_tai_lieu.pptx](assets/Bai7_Gioi_thieu_ve_RAG_va_tra_cuu_tai_lieu.pptx)
 
-## Tính năng chính
-1. **Thử thách "Bẫy thời gian" (Mốc 12/6/2025):** Đối chiếu trực tiếp LLM thông thường (63 tỉnh/thành theo dữ liệu 2023) và LLM + RAG (34 đơn vị theo Nghị quyết Quốc hội 12/6/2025).
-2. **Động cơ 3 bước RAG & Hoạt động nhóm (1 & 2):** Hoàn thành câu hỏi tình huống, ghép sơ đồ 3 bước (Truy xuất – Tăng cường – Sinh câu trả lời) và bảng so sánh LLM thường vs LLM + RAG.
-3. **Phòng lab mô phỏng RAG trực tiếp:** Cho phép chuyển đổi chế độ LLM thường và LLM + RAG, tải tệp `.txt`/`.md`, soi X-Ray Augmented Prompt, bấm vào chú thích `[1]`, `[2]` để nhảy tới đúng đoạn văn bản gốc và thực hành *Săn lỗi Fact-Check* / *Garbage In, Garbage Out*.
-4. **Phiếu học tập tương tác & Bộ 12 Slide bài giảng:** Tự động tổng hợp bài làm, hỗ trợ in PDF hoặc tải tệp `.txt`, kèm 6 câu trắc nghiệm củng cố và **Chế độ Giáo viên** (Đáp án & Rubric 3 mức độ).
+## Điểm nổi bật của phiên bản mới
+1. **Hồ sơ học sinh (Họ tên, Lớp, Số hiệu):** Nhập ở đầu trang và tự động gắn vào bảng điểm, file nộp `.json`, báo cáo `.txt` và bản in PDF.
+2. **Không dùng ảnh tĩnh trên web & Bộ 12 Slide bài giảng mới:** Kiến thức trình bày bằng thẻ học trực quan và 12 Slide HTML/CSS/SVG kèm file PowerPoint `.pptx` tải về để giảng dạy trên lớp.
+3. **Hệ thống ôn tập 4 hoạt động:** Trắc nghiệm (8 câu), Ô chữ bí mật (7 hàng + từ khóa `THƯ VIỆN`), Nối cột khái niệm (6 cặp), và Sơ đồ 3 bước + Phân loại LLM thường vs LLM + RAG.
+4. **Thực hành RAG & Nộp bài cho Cô Dung:** Mô phỏng RAG 3 bước với trích dẫn kiểm chứng `[1]`, `[2]`, xuất file nộp `.json`, và **Góc Giáo viên** hỗ trợ nạp hàng loạt `.json` để xuất bảng điểm lớp `.csv`.
