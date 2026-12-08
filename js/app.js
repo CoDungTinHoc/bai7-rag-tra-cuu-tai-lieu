@@ -3,7 +3,7 @@
 (function () {
   const DATA = window.LESSON_DATA;
   const ENGINE = window.RagEngine;
-  const STORAGE_KEY = "bai7_rag_nct_v2";
+  const STORAGE_KEY = "bai7_rag_nct_v3";
 
   const defaultState = {
     stuName: "",
@@ -19,9 +19,15 @@
     classifyAnswers: {}, // { cl1: "llm", ... }
     classifyGraded: false,
     labRan: false,
-    wsP1: "",
-    wsP2: "",
-    wsP3: "",
+    wsP1Text: "",
+    wsP1Doc: "",
+    wsP1Ref: "",
+    wsP2Text: "",
+    wsP2Doc: "",
+    wsP2Ref: "",
+    wsP3Text: "",
+    wsP3Doc: "",
+    wsP3Ref: "",
     wsVerify: "",
     wsIntegrity: false,
     rubricGroup: "",
@@ -110,7 +116,15 @@
     const clsPts = state.classifyGraded ? (clsCorrect / clsTotal) * 1.5 : 0;
 
     const hasThreePoints =
-      state.wsP1.trim().length >= 5 && state.wsP2.trim().length >= 5 && state.wsP3.trim().length >= 5;
+      state.wsP1Text.trim().length >= 5 &&
+      state.wsP2Text.trim().length >= 5 &&
+      state.wsP3Text.trim().length >= 5 &&
+      state.wsP1Doc.trim().length >= 2 &&
+      state.wsP2Doc.trim().length >= 2 &&
+      state.wsP3Doc.trim().length >= 2 &&
+      state.wsP1Ref.trim().length >= 2 &&
+      state.wsP2Ref.trim().length >= 2 &&
+      state.wsP3Ref.trim().length >= 2;
     let pracPts = 0;
     if (hasThreePoints) pracPts += 0.5;
     if (state.wsVerify) pracPts += 0.5;
@@ -194,30 +208,55 @@
     renderSubmitStudentBanner();
   }
 
-  // ==================== HỒ SƠ HỌC SINH ====================
+  // ==================== HỒ SƠ HỌC SINH (ĐỒNG BỘ 2 CHIỀU) ====================
   function initStudentProfile() {
     const form = document.getElementById("student-profile-form");
     const nameIn = document.getElementById("stu-name");
     const classIn = document.getElementById("stu-class");
     const idIn = document.getElementById("stu-id");
+    const subNameIn = document.getElementById("submit-stu-name");
+    const subClassIn = document.getElementById("submit-stu-class");
+    const subIdIn = document.getElementById("submit-stu-id");
+    const btnReset = document.getElementById("btn-reset-student");
 
-    nameIn.value = state.stuName || "";
-    classIn.value = state.stuClass || "";
-    idIn.value = state.stuId || "";
+    function fillStudentInputs() {
+      nameIn.value = state.stuName || "";
+      classIn.value = state.stuClass || "";
+      idIn.value = state.stuId || "";
+      subNameIn.value = state.stuName || "";
+      subClassIn.value = state.stuClass || "";
+      subIdIn.value = state.stuId || "";
+    }
+    fillStudentInputs();
 
-    const syncInputs = () => {
+    const syncFromTop = () => {
       state.stuName = nameIn.value.trim();
       state.stuClass = classIn.value.trim();
       state.stuId = idIn.value.trim();
+      subNameIn.value = nameIn.value;
+      subClassIn.value = classIn.value;
+      subIdIn.value = idIn.value;
       updateStudentBadges();
       saveState();
     };
 
-    [nameIn, classIn, idIn].forEach((inp) => inp.addEventListener("input", syncInputs));
+    const syncFromSubmit = () => {
+      state.stuName = subNameIn.value.trim();
+      state.stuClass = subClassIn.value.trim();
+      state.stuId = subIdIn.value.trim();
+      nameIn.value = subNameIn.value;
+      classIn.value = subClassIn.value;
+      idIn.value = subIdIn.value;
+      updateStudentBadges();
+      saveState();
+    };
+
+    [nameIn, classIn, idIn].forEach((inp) => inp.addEventListener("input", syncFromTop));
+    [subNameIn, subClassIn, subIdIn].forEach((inp) => inp.addEventListener("input", syncFromSubmit));
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      syncInputs();
+      syncFromTop();
       if (!state.stuName || !state.stuClass || !state.stuId) {
         alert("Vui lòng nhập đầy đủ Họ và tên, Lớp và Số hiệu!");
         return;
@@ -227,6 +266,16 @@
       st.classList.add("is-saved");
       document.getElementById("kien-thuc").scrollIntoView({ behavior: "smooth" });
     });
+
+    if (btnReset) {
+      btnReset.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        state = clone(defaultState);
+        window.location.reload();
+      });
+    }
 
     updateStudentBadges();
   }
@@ -246,9 +295,14 @@
       }
     }
 
-    if (status && complete) {
-      status.textContent = "Đã lưu hồ sơ học sinh ✓";
-      status.classList.add("is-saved");
+    if (status) {
+      if (complete) {
+        status.textContent = "Đã lưu hồ sơ học sinh ✓";
+        status.classList.add("is-saved");
+      } else {
+        status.textContent = "Bắt buộc trước khi nộp bài";
+        status.classList.remove("is-saved");
+      }
     }
     renderSubmitStudentBanner();
   }
@@ -257,9 +311,11 @@
     const banner = document.getElementById("submit-student-banner");
     if (!banner) return;
     if (state.stuName && state.stuClass && state.stuId) {
-      banner.innerHTML = `<strong>Học sinh:</strong> ${ENGINE.escapeHtml(state.stuName)} &nbsp;|&nbsp; <strong>Lớp:</strong> ${ENGINE.escapeHtml(state.stuClass)} &nbsp;|&nbsp; <strong>Số hiệu:</strong> ${ENGINE.escapeHtml(state.stuId)}`;
+      banner.textContent = `Đã xác nhận thông tin: ${state.stuName} · Lớp ${state.stuClass} · Số hiệu ${state.stuId}.`;
+      banner.style.color = "var(--ok-green)";
     } else {
-      banner.innerHTML = `⚠️ <strong>Chưa đủ thông tin học sinh!</strong> Hãy quay lên mục <a href="#ho-so-hoc-sinh">1. Thông tin học sinh</a> để điền Họ tên, Lớp, Số hiệu trước khi tải file nộp.`;
+      banner.textContent = "Vui lòng tự điền đầy đủ Họ tên, Lớp, Số hiệu vào 3 ô bên trên trước khi tải hoặc nộp kết quả.";
+      banner.style.color = "var(--rag-amber)";
     }
   }
 
@@ -1232,9 +1288,30 @@
   }
 
   // ==================== PHIẾU THỰC HÀNH & NỘP BÀI ====================
+  function formatPracticePoint(text, doc, ref) {
+    const t = (text || "").trim();
+    const d = (doc || "").trim();
+    const r = (ref || "").trim();
+    if (!t && !d && !r) return "";
+    return `${t} [Tài liệu: ${d || "..."} | Vị trí: ${r || "..."}]`;
+  }
+
   function initPracticeAndSubmit() {
-    [["ws-p1", "wsP1"], ["ws-p2", "wsP2"], ["ws-p3", "wsP3"]].forEach(([id, key]) => {
+    const practiceFieldMap = [
+      ["ws-p1-text", "wsP1Text"],
+      ["ws-p1-doc", "wsP1Doc"],
+      ["ws-p1-ref", "wsP1Ref"],
+      ["ws-p2-text", "wsP2Text"],
+      ["ws-p2-doc", "wsP2Doc"],
+      ["ws-p2-ref", "wsP2Ref"],
+      ["ws-p3-text", "wsP3Text"],
+      ["ws-p3-doc", "wsP3Doc"],
+      ["ws-p3-ref", "wsP3Ref"]
+    ];
+
+    practiceFieldMap.forEach(([id, key]) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.value = state[key] || "";
       el.addEventListener("input", () => {
         state[key] = el.value;
@@ -1257,32 +1334,9 @@
       saveState();
     });
 
-    document.getElementById("btn-fill-from-lab").addEventListener("click", () => {
-      if (!lastRagResult || !lastRagResult.retrieved || !lastRagResult.retrieved.length) {
-        alert("Hãy chạy một truy vấn trong Phòng lab RAG trước (ví dụ bấm 'Prompt chuẩn Hoạt động 3').");
-        return;
-      }
-      const items = lastRagResult.retrieved;
-      const fmt = (it) =>
-        it ? `${it.chunk.heading}: ${it.chunk.text} [${it.docTitle}, Trang ${it.chunk.page}, Đoạn ${it.chunk.paragraph}]` : "";
-      if (items[0]) {
-        state.wsP1 = fmt(items[0]);
-        document.getElementById("ws-p1").value = state.wsP1;
-      }
-      if (items[1]) {
-        state.wsP2 = fmt(items[1]);
-        document.getElementById("ws-p2").value = state.wsP2;
-      }
-      if (items[2]) {
-        state.wsP3 = fmt(items[2]);
-        document.getElementById("ws-p3").value = state.wsP3;
-      }
-      saveState();
-    });
-
     const requireStudentInfo = () => {
       if (!state.stuName || !state.stuClass || !state.stuId) {
-        alert("Vui lòng nhập đầy đủ Họ tên, Lớp và Số hiệu ở mục 1 trước khi nộp bài!");
+        alert("Vui lòng điền đầy đủ Họ tên, Lớp và Số hiệu vào 3 ô thông tin trước khi nộp bài!");
         document.getElementById("ho-so-hoc-sinh").scrollIntoView({ behavior: "smooth" });
         return false;
       }
@@ -1318,9 +1372,14 @@
           totalScore: scores.total
         },
         practice: {
-          point1: state.wsP1,
-          point2: state.wsP2,
-          point3: state.wsP3,
+          point1: formatPracticePoint(state.wsP1Text, state.wsP1Doc, state.wsP1Ref),
+          point2: formatPracticePoint(state.wsP2Text, state.wsP2Doc, state.wsP2Ref),
+          point3: formatPracticePoint(state.wsP3Text, state.wsP3Doc, state.wsP3Ref),
+          details: {
+            p1: { text: state.wsP1Text, doc: state.wsP1Doc, ref: state.wsP1Ref },
+            p2: { text: state.wsP2Text, doc: state.wsP2Doc, ref: state.wsP2Ref },
+            p3: { text: state.wsP3Text, doc: state.wsP3Doc, ref: state.wsP3Ref }
+          },
           verifyStatus: state.wsVerify,
           integrityConfirmed: state.wsIntegrity
         }
@@ -1361,9 +1420,9 @@
         `=> TỔNG ĐIỂM: ${formatDec(s.total)} / 10,0`,
         "",
         "--- KẾT QUẢ THỰC HÀNH TRA CỨU ---",
-        `Luận điểm 1: ${state.wsP1 || "(Chưa ghi)"}`,
-        `Luận điểm 2: ${state.wsP2 || "(Chưa ghi)"}`,
-        `Luận điểm 3: ${state.wsP3 || "(Chưa ghi)"}`,
+        `Luận điểm 1: ${formatPracticePoint(state.wsP1Text, state.wsP1Doc, state.wsP1Ref) || "(Chưa ghi)"}`,
+        `Luận điểm 2: ${formatPracticePoint(state.wsP2Text, state.wsP2Doc, state.wsP2Ref) || "(Chưa ghi)"}`,
+        `Luận điểm 3: ${formatPracticePoint(state.wsP3Text, state.wsP3Doc, state.wsP3Ref) || "(Chưa ghi)"}`,
         `Kiểm chứng trích dẫn: ${verifyMap[state.wsVerify] || "(Chưa chọn)"}`,
         `Cam kết liêm chính học thuật: ${state.wsIntegrity ? "Đã xác nhận" : "Chưa xác nhận"}`
       ].join("\n");

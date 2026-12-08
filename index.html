@@ -67,29 +67,30 @@
             Từ <strong>Căn phòng Khóa kín</strong> đến <strong>Thư viện Mở</strong>: Tìm hiểu cơ chế khắc phục ảo giác thông tin của AI, luyện tập qua 4 trò chơi kiến thức, thực hành tra cứu RAG và nộp kết quả cho cô.
           </p>
 
-          <!-- HỒ SƠ HỌC SINH: HỌ TÊN, LỚP, SỐ HIỆU -->
+          <!-- HỒ SƠ HỌC SINH: 3 Ô RIÊNG BIỆT HỌ TÊN, LỚP, SỐ HIỆU -->
           <form class="student-card" id="student-profile-form">
             <div class="student-card-head">
-              <h2>1. Thông tin học sinh</h2>
+              <h2>1. Thông tin học sinh (Tự điền vào các ô)</h2>
               <span class="student-save-status" id="student-save-status">Bắt buộc trước khi nộp bài</span>
             </div>
             <div class="student-fields-grid">
-              <label for="stu-name">
-                Họ và tên <span class="req">*</span>
-                <input type="text" id="stu-name" required placeholder="Ví dụ: Nguyễn Minh Anh">
+              <label class="student-field-box" for="stu-name">
+                <span class="field-box-title">👤 Họ và tên học sinh <span class="req">*</span></span>
+                <input type="text" id="stu-name" required autocomplete="off" placeholder="Nhập họ và tên...">
               </label>
-              <label for="stu-class">
-                Lớp <span class="req">*</span>
-                <input type="text" id="stu-class" required placeholder="Ví dụ: 11A1">
+              <label class="student-field-box" for="stu-class">
+                <span class="field-box-title">🏫 Lớp <span class="req">*</span></span>
+                <input type="text" id="stu-class" required autocomplete="off" placeholder="Ví dụ: 11A1">
               </label>
-              <label for="stu-id">
-                Số hiệu <span class="req">*</span>
-                <input type="text" id="stu-id" required placeholder="Ví dụ: 05">
+              <label class="student-field-box" for="stu-id">
+                <span class="field-box-title">🔢 Số hiệu <span class="req">*</span></span>
+                <input type="text" id="stu-id" required autocomplete="off" placeholder="Ví dụ: 05">
               </label>
             </div>
             <div class="student-card-actions">
               <button type="submit" class="btn btn-primary">Lưu thông tin &amp; Bắt đầu học</button>
               <a href="#on-tap" class="btn btn-outline">Vào Ôn tập ngay</a>
+              <button type="button" class="btn-ghost-sm" id="btn-reset-student">Xóa / Nhập học sinh mới</button>
             </div>
           </form>
         </div>
@@ -409,28 +410,60 @@
           </div>
         </div>
 
-        <!-- Phiếu ghi kết quả thực hành -->
+        <!-- Phiếu ghi kết quả thực hành (Tự điền vào các ô riêng biệt) -->
         <div class="practice-log-card">
           <div class="practice-log-head">
             <div>
               <h3>Phiếu ghi kết quả thực hành (Tối đa 1,5 điểm)</h3>
-              <p>Ghi lại 3 luận điểm chính về thành tựu phát triển kinh tế kèm số trang/đoạn trích dẫn và kết quả đối chiếu.</p>
+              <p>Học sinh tự đọc kết quả tra cứu ở Phòng lab RAG phía trên và điền đầy đủ từng ô riêng biệt bên dưới.</p>
             </div>
-            <button type="button" class="btn btn-outline" id="btn-fill-from-lab">
-              Điền nhanh từ kết quả Phòng lab
-            </button>
           </div>
 
           <div class="ws-points-grid">
-            <label for="ws-p1">Luận điểm 1 (kèm trang/đoạn trích dẫn):
-              <textarea id="ws-p1" rows="2" placeholder="Ví dụ: GDP năm 2025 tăng 7,09%... [Báo cáo KTXH 2025, Trang 1, Đoạn 1]"></textarea>
-            </label>
-            <label for="ws-p2">Luận điểm 2 (kèm trang/đoạn trích dẫn):
-              <textarea id="ws-p2" rows="2" placeholder="Ví dụ: Kim ngạch xuất nhập khẩu vượt 810 tỷ USD... [Trang 1, Đoạn 2]"></textarea>
-            </label>
-            <label for="ws-p3">Luận điểm 3 (kèm trang/đoạn trích dẫn):
-              <textarea id="ws-p3" rows="2" placeholder="Ví dụ: Kinh tế số đóng góp 19,2% GDP... [Trang 2, Đoạn 1]"></textarea>
-            </label>
+            <div class="point-entry-card">
+              <div class="point-entry-title">Luận điểm 1</div>
+              <label for="ws-p1-text">Nội dung luận điểm 1:
+                <textarea id="ws-p1-text" rows="2" placeholder="Tự tóm tắt luận điểm thứ nhất từ kết quả RAG..."></textarea>
+              </label>
+              <div class="point-sub-fields">
+                <label for="ws-p1-doc">Tên tài liệu nguồn:
+                  <input type="text" id="ws-p1-doc" autocomplete="off" placeholder="Ví dụ: Báo cáo KTXH 2025">
+                </label>
+                <label for="ws-p1-ref">Số trang / Đoạn trích dẫn:
+                  <input type="text" id="ws-p1-ref" autocomplete="off" placeholder="Ví dụ: Trang 1, Đoạn 1">
+                </label>
+              </div>
+            </div>
+
+            <div class="point-entry-card">
+              <div class="point-entry-title">Luận điểm 2</div>
+              <label for="ws-p2-text">Nội dung luận điểm 2:
+                <textarea id="ws-p2-text" rows="2" placeholder="Tự tóm tắt luận điểm thứ hai từ kết quả RAG..."></textarea>
+              </label>
+              <div class="point-sub-fields">
+                <label for="ws-p2-doc">Tên tài liệu nguồn:
+                  <input type="text" id="ws-p2-doc" autocomplete="off" placeholder="Ví dụ: Báo cáo KTXH 2025">
+                </label>
+                <label for="ws-p2-ref">Số trang / Đoạn trích dẫn:
+                  <input type="text" id="ws-p2-ref" autocomplete="off" placeholder="Ví dụ: Trang 1, Đoạn 2">
+                </label>
+              </div>
+            </div>
+
+            <div class="point-entry-card">
+              <div class="point-entry-title">Luận điểm 3</div>
+              <label for="ws-p3-text">Nội dung luận điểm 3:
+                <textarea id="ws-p3-text" rows="2" placeholder="Tự tóm tắt luận điểm thứ ba từ kết quả RAG..."></textarea>
+              </label>
+              <div class="point-sub-fields">
+                <label for="ws-p3-doc">Tên tài liệu nguồn:
+                  <input type="text" id="ws-p3-doc" autocomplete="off" placeholder="Ví dụ: Báo cáo KTXH 2025">
+                </label>
+                <label for="ws-p3-ref">Số trang / Đoạn trích dẫn:
+                  <input type="text" id="ws-p3-ref" autocomplete="off" placeholder="Ví dụ: Trang 2, Đoạn 1">
+                </label>
+              </div>
+            </div>
           </div>
 
           <div class="ws-verify-row">
@@ -460,9 +493,21 @@
         </div>
 
         <div class="submit-card" id="submit-printable">
-          <div class="submit-student-banner" id="submit-student-banner">
-            <!-- Render thông tin HS -->
+          <div class="submit-student-grid">
+            <label class="student-field-box" for="submit-stu-name">
+              <span class="field-box-title">👤 Họ và tên học sinh <span class="req">*</span></span>
+              <input type="text" id="submit-stu-name" autocomplete="off" placeholder="Nhập họ và tên...">
+            </label>
+            <label class="student-field-box" for="submit-stu-class">
+              <span class="field-box-title">🏫 Lớp <span class="req">*</span></span>
+              <input type="text" id="submit-stu-class" autocomplete="off" placeholder="Ví dụ: 11A1">
+            </label>
+            <label class="student-field-box" for="submit-stu-id">
+              <span class="field-box-title">🔢 Số hiệu <span class="req">*</span></span>
+              <input type="text" id="submit-stu-id" autocomplete="off" placeholder="Ví dụ: 05">
+            </label>
           </div>
+          <p class="submit-student-hint" id="submit-student-banner"></p>
 
           <div class="table-scroll">
             <table class="score-table">
